@@ -1,0 +1,127 @@
+{
+  "id": "dit-vphs-ama-2022-2026",
+  "name": "Doctors in Training (VPHS) - AMA - Single Interest Employers Agreement 2022-2026",
+  "shortName": "DIT VPHS-AMA 2022-26",
+  "state": "Victoria",
+  "effectiveFrom": "2025-03-01",
+  "effectiveTo": "2026-12-31",
+  "rateLabel": "FFPPOA 1 March 2025",
+  "ftHoursPerWeek": {
+    "HMO": 38,
+    "MO": 38,
+    "SMO": 38,
+    "REG": 43
+  },
+  "hourlyDivisor": {
+    "HMO": 38,
+    "MO": 38,
+    "SMO": 38,
+    "REG": 43
+  },
+  "classifications": [
+    { "code": "HM11", "label": "Hospital Medical Officer Year 1 (Intern)", "weeklyRate": 1638.49, "category": "HMO" },
+    { "code": "HM12", "label": "Hospital Medical Officer Year 2", "weeklyRate": 1742.45, "category": "HMO" },
+    { "code": "HM13", "label": "Hospital Medical Officer Year 3", "weeklyRate": 1888.94, "category": "HMO" },
+    { "code": "HM14", "label": "Medical Officer Year 1", "weeklyRate": 2305.31, "category": "MO" },
+    { "code": "HM15", "label": "Medical Officer Year 2", "weeklyRate": 2450.07, "category": "MO" },
+    { "code": "HM16", "label": "Medical Officer Year 3", "weeklyRate": 2593.86, "category": "MO" },
+    { "code": "HM17", "label": "Medical Officer Year 4", "weeklyRate": 2738.20, "category": "MO" },
+    { "code": "HM18", "label": "Medical Officer Year 5", "weeklyRate": 2882.42, "category": "MO" },
+    { "code": "HM19", "label": "Medical Officer Solely Administrative", "weeklyRate": 2882.42, "category": "MO" },
+    { "code": "HM20", "label": "Medical Officer Year 6 and thereafter", "weeklyRate": 3055.36, "category": "MO" },
+    { "code": "HM21", "label": "Senior Medical Officer Year 1", "weeklyRate": 3239.63, "category": "SMO" },
+    { "code": "HM22", "label": "Senior Medical Officer Year 2", "weeklyRate": 3401.67, "category": "SMO" },
+    { "code": "HM23", "label": "Senior Medical Officer Year 3 and thereafter", "weeklyRate": 3571.58, "category": "SMO" },
+    { "code": "HM25", "label": "Registrar Year 1", "weeklyRate": 2481.70, "category": "REG" },
+    { "code": "HM26", "label": "Registrar Year 2", "weeklyRate": 2623.33, "category": "REG" },
+    { "code": "HM27", "label": "Registrar Year 3", "weeklyRate": 2723.30, "category": "REG" },
+    { "code": "HM28", "label": "Registrar Year 4", "weeklyRate": 2859.75, "category": "REG" },
+    { "code": "HM29", "label": "Registrar Year 5", "weeklyRate": 3253.02, "category": "REG" },
+    { "code": "HM30", "label": "Registrar Year 6 and thereafter", "weeklyRate": 3415.81, "category": "REG" }
+  ],
+  "shiftPenaltyPerShift": {
+    "HMO": 40.96,
+    "MO": 57.63,
+    "SMO": 80.99,
+    "REG": 62.04
+  },
+  "nightDutyHourlyPenalty": {
+    "HM11": 10.78,
+    "HM12": 11.46,
+    "HM13": 12.43,
+    "HM14": 15.17,
+    "HM15": 16.12,
+    "HM16": 17.06,
+    "HM17": 18.01,
+    "HM18": 18.96,
+    "HM20": 20.12,
+    "HM21": 21.31,
+    "HM22": 22.38,
+    "HM23": 23.50,
+    "HM25": 14.43,
+    "HM26": 15.25,
+    "HM27": 15.83,
+    "HM28": 16.63,
+    "HM29": 18.92,
+    "HM30": 19.86
+  },
+  "cmeWeekly": {
+    "HM11": 74.60,
+    "HMO": 90.90,
+    "MO": 90.90,
+    "SMO": 90.90,
+    "REG": 118.90
+  },
+  "oncallAllowancePerPeriod": {
+    "normalPercent": 0.025,
+    "publicHolidayPercent": 0.035
+  },
+  "overtime": {
+    "monSatFirst2Hours": 1.50,
+    "monSatAfter2Hours": 2.00,
+    "sundayAllHours": 2.00,
+    "publicHolidayAllHours": 2.50,
+    "casualAdditional": 0.25
+  },
+  "penalties": {
+    "weekendOrdinaryMultiplier": 1.50,
+    "publicHolidayTotalMultiplier": 2.50,
+    "nightDutyPercent": 0.25,
+    "fridayPMPercent": 0.25,
+    "fridayPMStartHour": 18,
+    "fridayPMEndHour": 24,
+    "shiftPenaltyTriggerAfterHour": 18
+  },
+  "mealAllowance": {
+    "over11hours": 11.13,
+    "over16hours": 8.94,
+    "eachSubsequent6hours": 8.94
+  },
+  "recallMinimumHours": 3,
+  "remoteRecallMinimumHours": 1,
+  "rules": {
+    "highestPenaltyOnly": true,
+    "overtimeThresholdIsWeekly": true,
+    "shiftPenaltyProRataFriday": true,
+    "nightDutyAppliesToFullShiftIfCrossesMidnight": true,
+    "penaltiesApplyToWagesNotAllowances": true
+  },
+  "clauseReferences": {
+    "ordinaryHours": "Clause 17, Clause 33.1",
+    "overtime": "Clause 36",
+    "penalties": "Clause 37",
+    "shiftPenalty": "Clause 37.3, Appendix 2 Table 4.1",
+    "nightDuty": "Clause 37.5, Appendix 2 Table 4.2",
+    "fridayPM": "Clause 37.4",
+    "weekend": "Clause 37.2",
+    "publicHoliday": "Clause 63.7",
+    "oncall": "Clause 38, Appendix 2 Table 2.2(b)",
+    "recall": "Clause 39",
+    "remoteRecall": "Clause 39A",
+    "cme": "Clause 47, Appendix 2 Table 2.1",
+    "highestPenalty": "Clause 42.7(d)",
+    "mealAllowance": "Appendix 2 Table 2.3",
+    "salaryPackaging": "Clause 44",
+    "classifications": "Clause 42.7, Appendix 2 Table 1.1"
+  }
+}
