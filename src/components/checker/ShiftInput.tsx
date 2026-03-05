@@ -297,22 +297,23 @@ export default function ShiftInput({ onContinue, onBack }: ShiftInputProps) {
             />
           </div>
           <div className="mb-4">
-            <label className="block text-sm font-medium text-gray-700 mb-1">
-              Or upload a CSV file
+            <p className="text-sm font-medium text-gray-700 mb-1">Or upload a CSV file</p>
+            <label className="inline-block cursor-pointer bg-[#1e3a5f] hover:bg-[#2a5080] text-white font-medium px-5 py-2.5 rounded-lg transition-colors text-sm">
+              Choose CSV File
+              <input
+                type="file"
+                accept=".csv"
+                className="hidden"
+                onChange={e => {
+                  const file = e.target.files?.[0];
+                  if (file) {
+                    const reader = new FileReader();
+                    reader.onload = ev => setCsvText(ev.target?.result as string || '');
+                    reader.readAsText(file);
+                  }
+                }}
+              />
             </label>
-            <input
-              type="file"
-              accept=".csv"
-              onChange={e => {
-                const file = e.target.files?.[0];
-                if (file) {
-                  const reader = new FileReader();
-                  reader.onload = ev => setCsvText(ev.target?.result as string || '');
-                  reader.readAsText(file);
-                }
-              }}
-              className="text-sm"
-            />
           </div>
         </>
       )}
