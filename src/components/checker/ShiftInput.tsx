@@ -1,10 +1,12 @@
 'use client';
 
 import { useState, useCallback } from 'react';
-import { Shift } from '@/lib/engine/types';
+import { Shift, AdditionalHourEntry } from '@/lib/engine/types';
+import { parseShiftPDF } from '@/lib/parsers/pdfParser';
+import AdditionalHours from './AdditionalHours';
 
 interface ShiftInputProps {
-  onContinue: (shifts: Shift[], payPeriodStart: string) => void;
+  onContinue: (shifts: Shift[], payPeriodStart: string, additionalHours: AdditionalHourEntry[]) => void;
   onBack: () => void;
 }
 
@@ -49,10 +51,13 @@ function calculateShiftHours(startTime: string, endTime: string): number {
 }
 
 export default function ShiftInput({ onContinue, onBack }: ShiftInputProps) {
-  const [activeTab, setActiveTab] = useState<'manual' | 'csv'>('manual');
+  const [activeTab, setActiveTab] = useState<'manual' | 'csv' | 'pdf'>('manual');
   const [payPeriodStart, setPayPeriodStart] = useState('');
   const [rows, setRows] = useState<ShiftRow[]>(createEmptyRows(14));
   const [csvText, setCsvText] = useState('');
+  const [pdfProcessing, setPdfProcessing] = useState(false);
+  const [pdfWarnings, setPdfWarnings] = useState<string[]>([]);
+  const [additionalHours, setAdditionalHours] = useState<AdditionalHourEntry[]>([]);
 
   const updateRow = useCallback((index: number, field: keyof ShiftRow, value: string | boolean) => {
     setRows(prev => {
@@ -85,6 +90,31 @@ export default function ShiftInput({ onContinue, onBack }: ShiftInputProps) {
       .filter(r => r.date);
   };
 
+  const handlePDFUpload = async (file: File) => {
+    setPdfProcessing(true);
+    setPdfWarnings([]);
+    try {
+      const result = await parseShiftPDF(file);
+      setPdfWarnings(result.warnings);
+
+      if (result.shifts.length > 0) {
+        const extractedRows: ShiftRow[] = result.shifts.map(s => ({
+          date: s.date,
+          startTime: s.startTime,
+          endTime: s.endTime,
+          isOncall: s.isOncall,
+          isPublicHoliday: false,
+        }));
+        setRows(extractedRows);
+        setActiveTab('manual'); // Switch to manual tab for review/editing
+      }
+    } catch {
+      setPdfWarnings(['Failed to read PDF file. Please try CSV or manual entry.']);
+    } finally {
+      setPdfProcessing(false);
+    }
+  };
+
   const handleSubmit = () => {
     if (!payPeriodStart) return;
 
@@ -113,7 +143,7 @@ export default function ShiftInput({ onContinue, onBack }: ShiftInputProps) {
       });
 
     if (shifts.length === 0) return;
-    onContinue(shifts, payPeriodStart);
+    onContinue(shifts, payPeriodStart, additionalHours);
   };
 
   return (
@@ -158,9 +188,19 @@ export default function ShiftInput({ onContinue, onBack }: ShiftInputProps) {
         >
           CSV Upload
         </button>
+        <button
+          onClick={() => setActiveTab('pdf')}
+          className={`px-4 py-2 text-sm font-medium border-b-2 transition-colors ${
+            activeTab === 'pdf'
+              ? 'border-[#1e3a5f] text-[#1e3a5f]'
+              : 'border-transparent text-gray-500 hover:text-gray-700'
+          }`}
+        >
+          PDF Upload
+        </button>
       </div>
 
-      {activeTab === 'manual' ? (
+      {activeTab === 'manual' && (
         <>
           {/* Manual Entry Table */}
           <div className="overflow-x-auto">
@@ -239,7 +279,9 @@ export default function ShiftInput({ onContinue, onBack }: ShiftInputProps) {
             + Add shift
           </button>
         </>
-      ) : (
+      )}
+
+      {activeTab === 'csv' && (
         <>
           {/* CSV Input */}
           <div className="mb-4">
@@ -274,6 +316,44 @@ export default function ShiftInput({ onContinue, onBack }: ShiftInputProps) {
           </div>
         </>
       )}
+
+      {activeTab === 'pdf' && (
+        <div className="mb-4">
+          <p className="text-sm text-gray-600 mb-3">
+            Upload a roster or timesheet PDF. We&apos;ll extract shift dates and times, then show them
+            in the manual entry table for you to review and edit.
+          </p>
+          <input
+            type="file"
+            accept=".pdf"
+            onChange={e => {
+              const file = e.target.files?.[0];
+              if (file) handlePDFUpload(file);
+            }}
+            className="text-sm"
+          />
+          {pdfProcessing && (
+            <p className="mt-2 text-sm text-[#1e3a5f]">
+              <span className="inline-block animate-spin mr-2">&#9696;</span>
+              Extracting shift data from PDF...
+            </p>
+          )}
+          {pdfWarnings.length > 0 && (
+            <div className="mt-3 bg-amber-50 border border-amber-200 rounded-lg p-3">
+              <ul className="text-sm text-amber-700 list-disc list-inside">
+                {pdfWarnings.map((w, i) => (
+                  <li key={i}>{w}</li>
+                ))}
+              </ul>
+            </div>
+          )}
+        </div>
+      )}
+
+      {/* Additional Hours */}
+      <div className="mt-4">
+        <AdditionalHours entries={additionalHours} onChange={setAdditionalHours} />
+      </div>
 
       {/* Nav buttons */}
       <div className="flex gap-3 mt-6">

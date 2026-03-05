@@ -2,35 +2,28 @@
 
 import { useState } from 'react';
 import StepIndicator from '@/components/checker/StepIndicator';
-import EBASelector from '@/components/checker/EBASelector';
+import PayslipUpload from '@/components/checker/PayslipUpload';
 import ShiftInput from '@/components/checker/ShiftInput';
 import ResultsSummary from '@/components/checker/ResultsSummary';
-import { EBA, Classification, Shift, CalculationResult } from '@/lib/engine/types';
+import { EBA, Shift, CalculationResult, PayslipUploadData, AdditionalHourEntry } from '@/lib/engine/types';
 import { calculatePay } from '@/lib/engine/calculator';
 import ebaData from '../../../data/ebas/dit-vphs-ama-2022-2026.json';
 
 const ebas: EBA[] = [ebaData as EBA];
 
-const STEPS = ['Select EBA', 'Enter Shifts', 'Results'];
-
-interface Step1Data {
-  eba: EBA;
-  classificationWeek1: Classification;
-  classificationWeek2: Classification;
-  publicHolidayDates: string[];
-}
+const STEPS = ['Upload Payslip', 'Enter Shifts', 'Results'];
 
 export default function CheckPage() {
   const [step, setStep] = useState(1);
-  const [step1Data, setStep1Data] = useState<Step1Data | null>(null);
+  const [step1Data, setStep1Data] = useState<PayslipUploadData | null>(null);
   const [result, setResult] = useState<CalculationResult | null>(null);
 
-  const handleStep1Continue = (data: Step1Data) => {
+  const handleStep1Continue = (data: PayslipUploadData) => {
     setStep1Data(data);
     setStep(2);
   };
 
-  const handleStep2Continue = (shifts: Shift[], payPeriodStart: string) => {
+  const handleStep2Continue = (shifts: Shift[], payPeriodStart: string, _additionalHours: AdditionalHourEntry[]) => {
     if (!step1Data) return;
 
     // Mark public holiday shifts
@@ -64,7 +57,7 @@ export default function CheckPage() {
         <StepIndicator currentStep={step} steps={STEPS} />
 
         {step === 1 && (
-          <EBASelector ebas={ebas} onContinue={handleStep1Continue} />
+          <PayslipUpload ebas={ebas} onContinue={handleStep1Continue} />
         )}
 
         {step === 2 && (

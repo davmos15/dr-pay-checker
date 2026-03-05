@@ -6,9 +6,11 @@ Free, client-side web application that helps Australian hospital doctors verify 
 
 ## Features
 
-- **EBA Pay Calculator** — Select your EBA and classification, enter shifts, get a full pay breakdown
-- **Payslip Comparison** — Upload your payslip to compare line-by-line against EBA calculations
-- **Multiple Input Methods** — Manual entry, CSV upload (PDF and OCR coming soon)
+- **Payslip Upload** — Upload your payslip (PDF or CSV) to auto-detect your EBA and classification
+- **EBA Pay Calculator** — Get a full pay breakdown based on your shifts and EBA
+- **PDF & CSV Parsing** — Client-side PDF text extraction with auto-detection of EBA, classification, and pay line items
+- **Multiple Shift Input Methods** — Manual entry, CSV upload, or PDF roster upload
+- **Overtime & Other Hours Toggle** — Add overtime, conference leave, study leave, CME hours, ADO, or professional development hours separately when not included in shift data
 - **Mid-Fortnight Classification Changes** — Supports different classifications for Week 1 and Week 2
 - **Comprehensive Penalty Calculations**:
   - Weekly overtime (Clause 36) — not daily
@@ -35,6 +37,7 @@ Free, client-side web application that helps Australian hospital doctors verify 
 | Framework | Next.js 16 (App Router) |
 | Language | TypeScript |
 | Styling | Tailwind CSS 4 |
+| PDF Parsing | pdfjs-dist (client-side) |
 | Testing | Jest + ts-jest |
 | Hosting | Netlify (static export) |
 
@@ -60,12 +63,12 @@ npm run build
 src/
 ├── app/                          # Next.js pages
 │   ├── page.tsx                  # Landing page
-│   ├── check/page.tsx            # Pay checker tool (3-step flow)
+│   ├── check/page.tsx            # Pay checker (Upload Payslip → Enter Shifts → Results)
 │   ├── faq/page.tsx              # FAQ page
 │   ├── disclaimer/page.tsx       # Legal disclaimer
 │   └── admin/page.tsx            # EBA management panel
 ├── components/
-│   ├── checker/                  # EBASelector, ShiftInput, ResultsSummary, StepIndicator
+│   ├── checker/                  # PayslipUpload, ShiftInput, AdditionalHours, ResultsSummary, StepIndicator
 │   └── layout/                   # Header, Footer
 ├── lib/
 │   ├── engine/                   # Core calculation engine (pure functions)
@@ -76,7 +79,8 @@ src/
 │   │   ├── comparison.ts         # Payslip vs EBA comparison
 │   │   └── types.ts              # TypeScript interfaces
 │   ├── parsers/
-│   │   └── csvParser.ts          # CSV import for shifts and payslips
+│   │   ├── csvParser.ts          # CSV import for shifts and payslips
+│   │   └── pdfParser.ts          # PDF text extraction and auto-detection
 │   ├── ebas/
 │   │   └── loader.ts             # EBA JSON loader
 │   └── utils/

@@ -4,6 +4,7 @@
   "description": "Free EBA pay verification tool for Australian hospital doctors",
   "private": true,
   "scripts": {
+    "postinstall": "cp node_modules/pdfjs-dist/build/pdf.worker.min.mjs public/pdf.worker.min.mjs 2>/dev/null || true",
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
@@ -20,6 +21,7 @@
   "license": "ISC",
   "dependencies": {
     "next": "^16.1.6",
+    "pdfjs-dist": "^5.5.207",
     "react": "^19.2.4",
     "react-dom": "^19.2.4"
   },

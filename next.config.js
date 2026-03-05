@@ -4,6 +4,11 @@ const nextConfig = {
   images: {
     unoptimized: true,
   },
+  turbopack: {
+    resolveAlias: {
+      canvas: { browser: '' },
+    },
+  },
 };
 
 module.exports = nextConfig;

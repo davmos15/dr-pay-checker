@@ -131,6 +131,66 @@ export interface ParsedPayslip {
   classification?: string;
 }
 
+// ── Additional Hours Types ──
+
+export type AdditionalHourType =
+  | 'Overtime'
+  | 'Conference Leave'
+  | 'Study Leave'
+  | 'CME Hours'
+  | 'ADO'
+  | 'Professional Development';
+
+export const ADDITIONAL_HOUR_TYPES: AdditionalHourType[] = [
+  'Overtime',
+  'Conference Leave',
+  'Study Leave',
+  'CME Hours',
+  'ADO',
+  'Professional Development',
+];
+
+export interface AdditionalHourEntry {
+  type: AdditionalHourType;
+  hours: number;
+  date?: string; // dd/mm/yyyy
+}
+
+// ── PDF Extraction Types ──
+
+export interface PDFExtractionResult {
+  rawText: string;
+  detectedEBAId: string | null;
+  detectedClassificationCodes: string[];
+  payslipLines: PayslipLine[];
+  payPeriod?: string;
+  confidence: 'high' | 'medium' | 'low';
+  warnings: string[];
+}
+
+export interface ShiftPDFExtractionResult {
+  rawText: string;
+  shifts: Array<{
+    date: string;
+    startTime: string;
+    endTime: string;
+    isOncall: boolean;
+  }>;
+  confidence: 'high' | 'medium' | 'low';
+  warnings: string[];
+}
+
+// ── Payslip Upload Data (Step 1 output) ──
+
+export interface PayslipUploadData {
+  eba: EBA;
+  classificationWeek1: Classification;
+  classificationWeek2: Classification;
+  publicHolidayDates: string[];
+  payslipLines: PayslipLine[];
+  additionalHours: AdditionalHourEntry[];
+}
+
 // ── Comparison Types ──
 
 export type MatchStatus = 'match' | 'discrepancy' | 'missing_from_payslip' | 'unknown_on_payslip';
