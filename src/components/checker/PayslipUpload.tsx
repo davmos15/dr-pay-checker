@@ -6,12 +6,10 @@ import {
   Classification,
   PayslipLine,
   PayslipUploadData,
-  AdditionalHourEntry,
   PDFExtractionResult,
 } from '@/lib/engine/types';
 import { parsePayslipCSV } from '@/lib/parsers/csvParser';
 import { parsePayslipPDF } from '@/lib/parsers/pdfParser';
-import AdditionalHours from './AdditionalHours';
 
 interface PayslipUploadProps {
   ebas: EBA[];
@@ -38,9 +36,6 @@ export default function PayslipUpload({ ebas, onContinue }: PayslipUploadProps) 
 
   // Public holidays
   const [publicHolidayInput, setPublicHolidayInput] = useState('');
-
-  // Additional hours
-  const [additionalHours, setAdditionalHours] = useState<AdditionalHourEntry[]>([]);
 
   const selectedEBA = ebas.find(e => e.id === selectedEBAId);
   const classifications = selectedEBA?.classifications || [];
@@ -133,7 +128,7 @@ export default function PayslipUpload({ ebas, onContinue }: PayslipUploadProps) 
       classificationWeek2: c2,
       publicHolidayDates: phDates,
       payslipLines,
-      additionalHours,
+      additionalHours: [],
     });
   };
 
@@ -441,9 +436,6 @@ export default function PayslipUpload({ ebas, onContinue }: PayslipUploadProps) 
           Comma-separated dd/mm/yyyy dates. Enter any public holidays in the pay period.
         </p>
       </div>
-
-      {/* Additional Hours */}
-      <AdditionalHours entries={additionalHours} onChange={setAdditionalHours} />
 
       {/* Continue Button */}
       <button

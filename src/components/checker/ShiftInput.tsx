@@ -323,15 +323,18 @@ export default function ShiftInput({ onContinue, onBack }: ShiftInputProps) {
             Upload a roster or timesheet PDF. We&apos;ll extract shift dates and times, then show them
             in the manual entry table for you to review and edit.
           </p>
-          <input
-            type="file"
-            accept=".pdf"
-            onChange={e => {
-              const file = e.target.files?.[0];
-              if (file) handlePDFUpload(file);
-            }}
-            className="text-sm"
-          />
+          <label className="inline-block cursor-pointer bg-[#1e3a5f] hover:bg-[#2a5080] text-white font-medium px-5 py-2.5 rounded-lg transition-colors text-sm">
+            Choose PDF File
+            <input
+              type="file"
+              accept=".pdf"
+              className="hidden"
+              onChange={e => {
+                const file = e.target.files?.[0];
+                if (file) handlePDFUpload(file);
+              }}
+            />
+          </label>
           {pdfProcessing && (
             <p className="mt-2 text-sm text-[#1e3a5f]">
               <span className="inline-block animate-spin mr-2">&#9696;</span>
